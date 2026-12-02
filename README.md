@@ -10,7 +10,7 @@
 | :---: | :--- | :---: | :--- | :--- |
 | 1 | **Nguyễn Trung Hiếu** | 080206003109 | **Trưởng nhóm** & System Architect | Quản trị Git, thiết kế CSDL (MySQL), luồng Xác thực (JWT Auth) & Phân quyền |
 | 2 | **Nguyễn Thế Hoàng Bách** | ... | Frontend Developer 1 | Xây dựng Bảng điều khiển (Dashboard) & Giao diện bảng Kanban kéo thả |
-| 3 | **Huỳnh Võ Minh Khoa** | 079206040442 | Frontend Developer 2 | Form thêm/sửa/xóa task, Bộ lọc tìm kiếm & Quản lý danh sách thành viên |
+| 3 | **Huỳnh Võ Minh Khoa** | ... | Frontend Developer 2 | Form thêm/sửa/xóa task, Bộ lọc tìm kiếm & Quản lý danh sách thành viên |
 | 4 | **Trần Quốc Bảo** | ... | Backend Developer 1 | Xây dựng API CRUD Tác vụ (`/tasks`), gán người làm & cập nhật trạng thái |
 | 5 | **Lê Đăng Khoa** | 080206014903 | Backend Developer 2 | Xây dựng API Dự án (`/projects`), Nhóm làm việc & Bình luận (`/comments`) |
 | 6 | **Nguyễn Trọng Kim** | 22511202299 | Tester & Tài liệu | Thiết kế Wireframe/Figma UI/UX, lập kịch bản kiểm thử (Test Cases) & Viết báo cáo đồ án |
@@ -113,3 +113,13 @@ Mọi icon nằm trong `frontend/icons/` (mỗi file một icon, tên file = tê
 Logo: sửa `frontend/img/logo.svg` (và `favicon.svg`).
 
 **Nguồn icon đang dùng:** [Phosphor Icons](https://phosphoricons.com) — giấy phép MIT, xem `frontend/icons/LICENSE-phosphor.txt`.
+
+
+## Quản trị viên (admin)
+
+- Trang quản trị: `admin.html` (menu **Quản trị** ở thanh bên, chỉ hiện với admin). API: `/api/admin/*` (stats, users, projects).
+- Admin xem/đổi vai trò/xóa người dùng và xem/xóa mọi dự án. Không tự đổi vai trò hay tự xóa chính mình.
+- Quyền được kiểm tra ở máy chủ bằng cách đọc `users.role` từ CSDL (không chỉ tin JWT).
+- Cấp quyền admin đầu tiên: đặt biến môi trường `ADMIN_EMAIL=email1@x.vn,email2@x.vn` rồi khởi động lại server
+  (tài khoản phải đã đăng ký), hoặc chạy `UPDATE users SET role='admin' WHERE email='...';`.
+- Kiểm thử: `node backend/tests/admin.test.js`.
